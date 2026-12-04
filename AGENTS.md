@@ -6,7 +6,7 @@
 
 ## 一、仓库定位与目录分工
 
-`heli-core-skills` 是「何丽连网路文学城」工作室对外公开且面向内部伙伴的 **6 项通用核心 Agent Skills 分发仓（PUBLIC）**。
+`heli-core-skills` 是「何丽连网络文学城」工作室对外公开且面向内部伙伴的 **6 项通用核心 Agent Skills 分发仓（PUBLIC）**。
 
 | 路径 | 职责说明 |
 | :--- | :--- |

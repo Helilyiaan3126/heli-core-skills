@@ -2,6 +2,12 @@
 
 本文件按时间倒序记录 `heli-core-skills` 的版本演进与洁净室发布记录。
 
+## [0.1.1] - 2026-12-05
+
+### Changed
+- 按 `plain` 风格重写 `README.md` 与 `README_EN.md`，精简篇幅并删去多余修饰，保留边界表、Mermaid 路由、安装命令与自检入口。
+- 同步调整 [`tests/test_skills.py`](./tests/test_skills.py) 中 README 行数断言为 75–200 行。
+
 ## [0.1.0] - 2026-12-04
 
 ### 新增

@@ -129,8 +129,8 @@ class CoreSkillsRepoTests(unittest.TestCase):
         en = (ROOT / "README_EN.md").read_text(encoding="utf-8")
         self.assertIn("[English](./README_EN.md) | **简体中文**", zh)
         self.assertIn("English | [简体中文](./README.md)", en)
-        self.assertGreaterEqual(len(zh.splitlines()), 140)
-        self.assertLessEqual(len(zh.splitlines()), 240)
+        self.assertGreaterEqual(len(zh.splitlines()), 75)
+        self.assertLessEqual(len(zh.splitlines()), 200)
 
         for name in EXPECTED_SKILLS:
             rel = f"./skills/{name}/SKILL.md"
