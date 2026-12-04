@@ -1,0 +1,43 @@
+# Environment & secrets (never commit)
+.env
+.env.*
+!.env.example
+.secrets
+*cookie*
+*.key
+*.pem
+*.pfx
+id_rsa*
+id_ed25519*
+
+# Python virtual environments & caches
+.venv/
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / frontend artifacts
+node_modules/
+
+# Local runtime state, databases & large media
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.safetensors
+*.ckpt
+*.pt
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

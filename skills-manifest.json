@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.0.0",
+  "studio": "何丽连网路文学城",
+  "repository": "https://github.com/Helilyiaan3126/heli-core-skills",
+  "version": "0.1.0",
+  "updatedAt": "2026-12-04",
+  "companionSkillDistribution": {
+    "h3": "https://github.com/Helilyiaan3126/aigc-director-studio"
+  },
+  "skills": [
+    {
+      "name": "plain",
+      "group": "表达与教学交付",
+      "path": "skills/plain/SKILL.md",
+      "version": "1.0.0",
+      "summary": "纯文字说人话讲解与长报告可读化：把带大量技术名词的系统巡检报告、架构机制、方案对比与长篇分析，用流畅自然语言讲透但不降智，严禁擅自输出 HTML 或长图。",
+      "triggers": [
+        "说人话",
+        "讲清楚",
+        "展开讲",
+        "大白话解释",
+        "去GPT腔重写",
+        "用通俗报告讲给我听",
+        "巡检汇报"
+      ]
+    },
+    {
+      "name": "plain-html",
+      "group": "表达与教学交付",
+      "path": "skills/plain-html/SKILL.md",
+      "version": "1.0.0",
+      "summary": "零外部依赖单文件交互 HTML、纯文本会议纪要网页、群发长图 PNG 与实机圈注指路截图交付。",
+      "triggers": [
+        "做成HTML",
+        "出HTML会议纪要",
+        "整理纯文本会议转写为网页",
+        "做长图发群",
+        "做离线复习手册网页",
+        "截图圈出来告诉我怎么点"
+      ]
+    },
+    {
+      "name": "audio-html",
+      "group": "表达与教学交付",
+      "path": "skills/audio-html/SKILL.md",
+      "version": "1.0.0",
+      "summary": "带软件界面截图的录音课互动 HTML 教程：将课程或实操录音结合真机软件截图，编译为知识主线与单键热区五段式精讲的单文件离线 HTML 教程。",
+      "triggers": [
+        "把录音做成教程",
+        "录音转写做HTML教程",
+        "整理课程录音",
+        "课堂实操录音出互动图解教程",
+        "单键热区五段式精讲教程"
+      ]
+    },
+    {
+      "name": "fact-check",
+      "group": "工程协作护栏",
+      "path": "skills/fact-check/SKILL.md",
+      "version": "1.0.0",
+      "summary": "全量实证查证与真实口径算账：直查一手源码/日志/运行回执、区分已实测与未核实层级、按终端有效产出单位算真账并透明披露适配差异。",
+      "triggers": [
+        "去查清楚",
+        "扒到底",
+        "别臆断",
+        "先自查别问它",
+        "贴原始提示词",
+        "查真实接线",
+        "横向比一下",
+        "给我算真账",
+        "有没有减配",
+        "别夸大"
+      ]
+    },
+    {
+      "name": "grill-cut",
+      "group": "工程协作护栏",
+      "path": "skills/grill-cut/SKILL.md",
+      "version": "1.0.0",
+      "summary": "战前极简对齐与反过度工程对抗审查：先自查后再一轮抛关键分歧拍板，或对现有方案按保留、降级、砍掉逐项做减法瘦身。",
+      "triggers": [
+        "先grillme",
+        "先对齐",
+        "先复述一下",
+        "只规划不动手",
+        "对抗审查一下",
+        "是不是过度工程化了",
+        "做减法",
+        "砍冗余"
+      ]
+    },
+    {
+      "name": "handoff",
+      "group": "工程协作护栏",
+      "path": "skills/handoff/SKILL.md",
+      "version": "1.0.0",
+      "summary": "跨线程无损交接与工作区秩序：冻结现场并输出四件套交接单与冷启动提示词，划分已验证与未验证项，守住源码仓与创作区隔离。",
+      "triggers": [
+        "写交接",
+        "读交接",
+        "停先交接",
+        "写个交接给朋友",
+        "给我新线程启动词",
+        "建项目基线",
+        "别污染Git",
+        "整理工作区"
+      ]
+    }
+  ]
+}
