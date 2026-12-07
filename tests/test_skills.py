@@ -2,14 +2,29 @@
 """Zero-dependency verification suite for heli-core-skills."""
 from __future__ import annotations
 
+import importlib.util
 import json
 import re
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def _load_check_hygiene():
+    script_path = ROOT / "scripts" / "check_hygiene.py"
+    spec = importlib.util.spec_from_file_location("check_hygiene", script_path)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+check_hygiene = _load_check_hygiene()
 
 EXPECTED_SKILLS = (
     "plain",
@@ -22,6 +37,7 @@ EXPECTED_SKILLS = (
 
 MERMAID_BLOCK_RX = re.compile(r"```mermaid\s*\r?\n(.*?)\r?\n```", re.DOTALL)
 FENCED_BLOCK_RX = re.compile(r"```.*?```", re.DOTALL)
+INLINE_CODE_RX = re.compile(r"`[^`\r\n]+`")
 MD_LINK_RX = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
 QUOTED_MERMAID_LABEL_RX = re.compile(
     r'\[\s*"[^"]*"\s*\]|\(\s*"[^"]*"\s*\)|\{\s*"[^"]*"\s*\}'
@@ -95,7 +111,7 @@ def _find_unquoted_mermaid_labels(block: str) -> list[tuple[int, str]]:
         ):
             for m in rx.finditer(stripped):
                 label = m.group(1)
-                if any(ch in label for ch in ("(", ")", "/", "<br")):
+                if any(ch in label for ch in ("(", ")", "[", "]", "/", "<br")):
                     violations.append((lineno, raw_line))
     return violations
 
@@ -117,12 +133,30 @@ class CoreSkillsRepoTests(unittest.TestCase):
         manifest_path = ROOT / "skills-manifest.json"
         self.assertTrue(manifest_path.is_file())
         data = json.loads(manifest_path.read_text(encoding="utf-8"))
+        changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+        repo_version = data.get("version")
+        self.assertTrue(repo_version, "skills-manifest.json missing version")
+        self.assertIn(f"## [{repo_version}]", changelog, f"CHANGELOG.md missing version {repo_version}")
+
         entries = data.get("skills", [])
         self.assertEqual([e["name"] for e in entries], list(EXPECTED_SKILLS))
         for entry in entries:
             target = ROOT / entry["path"]
             self.assertTrue(target.is_file(), f"Manifest path missing: {entry['path']}")
+            self.assertTrue(entry.get("version"), f"{entry['name']} missing version")
+            self.assertTrue(entry.get("summary"), f"{entry['name']} missing summary")
             self.assertTrue(entry.get("triggers"), f"{entry['name']} missing triggers")
+
+            meta = _parse_frontmatter(target)
+            desc = meta.get("description", "")
+            self.assertIn("自然语言触发：", desc, f"{entry['name']} SKILL.md missing trigger list")
+            trigger_clause = desc.split("自然语言触发：", 1)[1].split("。", 1)[0]
+            fm_triggers = [item.strip() for item in trigger_clause.split("、") if item.strip()]
+            self.assertEqual(
+                fm_triggers,
+                entry["triggers"],
+                f"Trigger mismatch between {entry['path']} and skills-manifest.json",
+            )
 
     def test_bilingual_readmes_cover_all_skills_and_no_buzzwords(self) -> None:
         zh = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -137,8 +171,11 @@ class CoreSkillsRepoTests(unittest.TestCase):
             self.assertIn(rel, zh, f"README.md missing link to {rel}")
             self.assertIn(rel, en, f"README_EN.md missing link to {rel}")
 
-        for word in BANNED_AI_BUZZWORDS:
-            self.assertNotIn(word, zh, f"Banned buzzword in README.md: {word}")
+        text_targets = [*_iter_markdown_files(), ROOT / "skills-manifest.json"]
+        for path in text_targets:
+            content = path.read_text(encoding="utf-8")
+            for word in BANNED_AI_BUZZWORDS:
+                self.assertNotIn(word, content, f"Banned buzzword in {path.relative_to(ROOT)}: {word}")
 
     def test_mermaid_labels_quoted_and_relative_links_valid(self) -> None:
         root_resolved = ROOT.resolve()
@@ -150,7 +187,7 @@ class CoreSkillsRepoTests(unittest.TestCase):
                     violations,
                     f"Unquoted Mermaid label in {md_file.relative_to(ROOT)} #{idx}: {violations}",
                 )
-            without_code = FENCED_BLOCK_RX.sub("", raw)
+            without_code = INLINE_CODE_RX.sub("", FENCED_BLOCK_RX.sub("", raw))
             for match in MD_LINK_RX.finditer(without_code):
                 target = match.group(1).strip().split()[0].strip("<>")
                 if not target or target.startswith(("http://", "https://", "mailto:", "#")):
@@ -186,6 +223,119 @@ class CoreSkillsRepoTests(unittest.TestCase):
         )
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertIn("0 issues", proc.stdout)
+
+    def test_mermaid_validator_catches_unquoted_brackets_and_parens(self) -> None:
+        self.assertTrue(_find_unquoted_mermaid_labels("A[plain (x)]"))
+        self.assertTrue(_find_unquoted_mermaid_labels("A[plain [x]]"))
+        self.assertTrue(_find_unquoted_mermaid_labels("A[a/b]"))
+        self.assertTrue(_find_unquoted_mermaid_labels("A[line1<br/>line2]"))
+        self.assertFalse(_find_unquoted_mermaid_labels('A["plain (x) [y] a/b<br/>line2"]'))
+
+
+class CheckHygieneTests(unittest.TestCase):
+    def test_detects_modern_tokens_paths_and_secret_assignments(self) -> None:
+        ghp_tok = "ghp_" + "a1b2c3d4e5" * 2
+        gho_tok = "gho_" + "z9y8x7w6v5" * 2
+        proj_tok = "sk-" + "proj-" + "AbCdEf1234567890_xyz"
+        ant_tok = "sk-" + "ant-" + "api03_" + "AbCdEf1234567890"
+        aws_tok = "AKIA" + "1234567890ABCDEF"
+        win_path = "C:" + chr(92) + "Users" + chr(92) + "demo_user" + chr(92) + "notes.md"
+        drive_path = "E:" + chr(92) + "private" + chr(92) + "draft.md"
+        hardcoded_line = f"{'api'}_key = \"{'live_secret_value_999'}\""
+        placeholder_line = f"{'api'}_key = \"{'placeholder'}\""
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            sample = root / "sample.md"
+            sample.write_text(
+                "\n".join([
+                    ghp_tok,
+                    gho_tok,
+                    proj_tok,
+                    ant_tok,
+                    aws_tok,
+                    win_path,
+                    drive_path,
+                    hardcoded_line,
+                    placeholder_line,
+                ]),
+                encoding="utf-8",
+            )
+            findings = check_hygiene.scan_files(root, [sample])
+            joined = "\n".join(findings)
+            for rule_name in (
+                "token_github_classic",
+                "token_github_oauth",
+                "token_openai_like",
+                "token_anthropic",
+                "token_aws_access_key",
+                "win_user_path",
+                "hardcoded_drive_path",
+                "hardcoded_secret_assignment",
+            ):
+                self.assertIn(rule_name, joined, f"Expected {rule_name} in {findings}")
+            self.assertEqual(len(findings), 8, f"Placeholder line should not trigger: {findings}")
+            for forbidden_echo in (ghp_tok, proj_tok, ant_tok, aws_tok, "live_secret_value_999"):
+                self.assertNotIn(forbidden_echo, joined)
+
+    def test_forbidden_filenames_and_oversized_files(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in (".env", ".env.local", "cert.p12", "auth_cookie.txt"):
+                (root / name).write_text("x", encoding="utf-8")
+            (root / ".env.example").write_text(f"{'api'}_key = \"{'<your-api-key>'}\"\n", encoding="utf-8")
+            big = root / "big.txt"
+            big.write_text("0123456789" * 8, encoding="utf-8")
+
+            with mock.patch.object(check_hygiene, "MAX_FILE_BYTES", 64):
+                findings = check_hygiene.scan_files(root, check_hygiene.iter_repo_files(root))
+
+            joined = "\n".join(findings)
+            self.assertIn(".env:0: forbidden_env_file", joined)
+            self.assertIn(".env.local:0: forbidden_env_file", joined)
+            self.assertIn("cert.p12:0: forbidden_filename(*.p12)", joined)
+            self.assertIn("auth_cookie.txt:0: forbidden_filename(*cookie*)", joined)
+            self.assertIn("big.txt:0: file_too_large(", joined)
+            self.assertNotIn(".env.example", joined)
+
+    def test_staged_mode_and_non_git_error_handling(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            non_git = Path(tmp)
+            proc = subprocess.run(
+                [sys.executable, str(ROOT / "scripts" / "check_hygiene.py"), "--root", str(non_git), "--staged"],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 2)
+            self.assertIn("[check_hygiene] ERROR:", proc.stderr)
+            self.assertNotIn("Traceback", proc.stderr)
+
+            subprocess.run(["git", "-C", str(non_git), "init", "-q"], check=True)
+            clean_file = non_git / "clean.md"
+            clean_file.write_text("# Clean\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(non_git), "add", "clean.md"], check=True)
+            clean_proc = subprocess.run(
+                [sys.executable, str(ROOT / "scripts" / "check_hygiene.py"), "--root", str(non_git), "--staged"],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(clean_proc.returncode, 0, clean_proc.stdout + clean_proc.stderr)
+
+            dirty_tok = "sk-" + "proj-" + "TestSecretValue_12345678"
+            dirty_file = non_git / "dirty.txt"
+            dirty_file.write_text(dirty_tok + "\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(non_git), "add", "dirty.txt"], check=True)
+            dirty_proc = subprocess.run(
+                [sys.executable, str(ROOT / "scripts" / "check_hygiene.py"), "--root", str(non_git), "--staged"],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(dirty_proc.returncode, 1)
+            self.assertIn("dirty.txt:1: token_openai_like", dirty_proc.stderr)
+            self.assertNotIn(dirty_tok, dirty_proc.stderr)
 
 
 if __name__ == "__main__":
