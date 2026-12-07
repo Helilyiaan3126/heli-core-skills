@@ -12,8 +12,8 @@ Three handle communication and tutorials (`plain`, `plain-html`, `audio-html`), 
 
 | Skill | When to Use | Output | What It Avoids |
 | :--- | :--- | :--- | :--- |
-| [`plain`](./skills/plain/SKILL.md) | Technical explainers, system check reports, prose cleanup, design trade-offs | **Plain Markdown text only**; outlines first then details, translates acronyms on first mention, keeps raw IDs and figures | Never emits unrequested `.html` or images; avoids backtick walls and empty jargon |
-| [`plain-html`](./skills/plain-html/SKILL.md) | Multi-column comparisons, study notes, **plain-text meeting transcripts without software screenshot needs**, shareable long PNGs, UI click callouts | **Zero-dependency single-file offline HTML**, **1.5x/2x long PNGs**, or annotated screenshots with mouse + keyboard paths | Defers to `plain` when text-only is requested; defers to `audio-html` for course recordings paired with real app screenshots |
+| [`plain`](./skills/plain/SKILL.md) | Technical explainers, engineering review updates, formal internal reports, README/profile rewrites | **Plain Markdown text only**; audience-calibrated tone, zero AI editing residue, strict factual boundaries, acronyms translated on first mention | Never emits unrequested `.html` or images; never turns uncertain claims into confirmed facts |
+| [`plain-html`](./skills/plain-html/SKILL.md) | Multi-column comparisons, non-technical progress showcases, beginner guides, playbook cards, **plain-text meeting transcripts**, long PNGs, UI callouts | **Zero-dependency single-file offline HTML** (inline `<svg>` diagrams & scenario-triggered cards), **1.5x/2x long PNGs**, or annotated screenshots | Defers to `plain` when text-only is requested; defers to `audio-html` for course recordings paired with real app screenshots |
 | [`audio-html`](./skills/audio-html/SKILL.md) | Course, lecture, or walkthrough recordings (or transcripts) **with real software screenshots** | **Self-contained offline interactive HTML tutorial**: one clear storyline + Base64-embedded crops + 5-part clickable hotspot inspector (`Esc` & arrow keys) | Never redraws or fakes UI screenshots; keeps one primary storyline per lesson |
 
 ---
@@ -32,8 +32,8 @@ flowchart LR
 
 | Group | Skill | What It Does | Common Triggers (ZH) |
 | :--- | :--- | :--- | :--- |
-| Communication | [`plain`](./skills/plain/SKILL.md) | Turns dense reports and mechanisms into readable Chinese prose without losing exact numbers or IDs | `说人话`, `讲清楚`, `展开讲`, `去GPT腔重写`, `巡检汇报` |
-| Communication | [`plain-html`](./skills/plain-html/SKILL.md) | Builds offline single-file HTML pages, plain-text meeting minutes, long group PNGs, and annotated screenshots | `做成HTML`, `出HTML会议纪要`, `做长图发群`, `截图圈出来告诉我怎么点` |
+| Communication | [`plain`](./skills/plain/SKILL.md) | Turns technical reports, engineering updates, and public READMEs into readable prose with zero editing residue or lost figures | `说人话`, `讲清楚`, `展开讲`, `去GPT腔重写`, `去油改写`, `巡检汇报` |
+| Communication | [`plain-html`](./skills/plain-html/SKILL.md) | Builds offline single-file HTML pages (meeting minutes, progress showcases, beginner guides, playbook cards), long PNGs, and callouts | `做成HTML`, `出HTML会议纪要`, `给领导做进度展示网页`, `做小白上手教程网页`, `做长图发群` |
 | Communication | [`audio-html`](./skills/audio-html/SKILL.md) | Compiles class recordings and real UI screenshots into offline interactive HTML tutorials with clickable hotspots | `把录音做成教程`, `录音转写做HTML教程`, `单键热区五段式精讲教程` |
 | Collaboration | [`fact-check`](./skills/fact-check/SKILL.md) | Checks source code, logs, and execution receipts directly; tags verified vs. unverified claims and lists adaptation diffs | `去查清楚`, `扒到底`, `别臆断`, `查真实接线`, `给我算真账` |
 | Collaboration | [`grill-cut`](./skills/grill-cut/SKILL.md) | Checks local facts before one concise alignment round, or trims bloated designs with keep / downgrade / cut decisions | `先grillme`, `先对齐`, `只规划不动手`, `做减法`, `砍冗余` |
