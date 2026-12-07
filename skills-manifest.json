@@ -2,8 +2,8 @@
   "schemaVersion": "1.0.0",
   "studio": "何丽连网络文学城",
   "repository": "https://github.com/Helilyiaan3126/heli-core-skills",
-  "version": "0.1.0",
-  "updatedAt": "2026-12-04",
+  "version": "0.2.0",
+  "updatedAt": "2026-12-07",
   "companionSkillDistribution": {
     "h3": "https://github.com/Helilyiaan3126/aigc-director-studio"
   },
@@ -12,14 +12,15 @@
       "name": "plain",
       "group": "表达与教学交付",
       "path": "skills/plain/SKILL.md",
-      "version": "1.0.0",
-      "summary": "纯文字说人话讲解与长报告可读化：把带大量技术名词的系统巡检报告、架构机制、方案对比与长篇分析，用流畅自然语言讲透但不降智，严禁擅自输出 HTML 或长图。",
+      "version": "2.2.0",
+      "summary": "纯文字说人话讲解、工程汇报转译与对外文案去油重写：将巡检报告、工程改动拍板、正式内部汇报与对外 README 写成平实自然段，严禁擅自输出 HTML 或长图。",
       "triggers": [
         "说人话",
         "讲清楚",
         "展开讲",
         "大白话解释",
         "去GPT腔重写",
+        "去油改写",
         "用通俗报告讲给我听",
         "巡检汇报"
       ]
@@ -28,14 +29,16 @@
       "name": "plain-html",
       "group": "表达与教学交付",
       "path": "skills/plain-html/SKILL.md",
-      "version": "1.0.0",
-      "summary": "零外部依赖单文件交互 HTML、纯文本会议纪要网页、群发长图 PNG 与实机圈注指路截图交付。",
+      "version": "6.1.0",
+      "summary": "零外部依赖单文件交互 HTML（含纯文本会议纪要、非技术进度展示、小白上手教程、实战手卡与多架构 SVG 专刊）、群发长图 PNG 与实机圈注截图交付。",
       "triggers": [
         "做成HTML",
         "出HTML会议纪要",
         "整理纯文本会议转写为网页",
         "做长图发群",
         "做离线复习手册网页",
+        "给领导做进度展示网页",
+        "做小白上手教程网页",
         "截图圈出来告诉我怎么点"
       ]
     },
