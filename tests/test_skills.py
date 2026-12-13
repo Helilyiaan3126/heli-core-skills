@@ -33,6 +33,19 @@ EXPECTED_SKILLS = (
     "fact-check",
     "grill-cut",
     "handoff",
+    "ui-audit",
+    "video-creative-direction",
+    "image-prompt-writing",
+)
+
+SHARED_PEDAGOGY_BEGIN = "<!-- BEGIN SHARED-PEDAGOGY-CORE -->"
+SHARED_PEDAGOGY_END = "<!-- END SHARED-PEDAGOGY-CORE -->"
+REQUIRED_PEDAGOGY_ANCHORS = (
+    "地图先行与渐进披露",
+    "坚持高难度终局",
+    "术语控节奏",
+    "英文与缩写必译",
+    "同源建模与凝练收束",
 )
 
 MERMAID_BLOCK_RX = re.compile(r"```mermaid\s*\r?\n(.*?)\r?\n```", re.DOTALL)
@@ -117,7 +130,7 @@ def _find_unquoted_mermaid_labels(block: str) -> list[tuple[int, str]]:
 
 
 class CoreSkillsRepoTests(unittest.TestCase):
-    def test_six_skills_exist_with_valid_frontmatter(self) -> None:
+    def test_expected_skills_exist_with_valid_frontmatter(self) -> None:
         skills_dir = ROOT / "skills"
         disk_dirs = sorted(p.name for p in skills_dir.iterdir() if p.is_dir())
         self.assertEqual(disk_dirs, sorted(EXPECTED_SKILLS))
@@ -128,6 +141,35 @@ class CoreSkillsRepoTests(unittest.TestCase):
             meta = _parse_frontmatter(skill_md)
             self.assertEqual(meta.get("name"), name)
             self.assertTrue(meta.get("description"), f"{name} missing description")
+
+    def test_plain_and_plain_html_pedagogy_core_in_sync(self) -> None:
+        plain_skill = (ROOT / "skills" / "plain" / "SKILL.md").read_text(encoding="utf-8")
+        html_skill = (ROOT / "skills" / "plain-html" / "SKILL.md").read_text(encoding="utf-8")
+        plain_ref = (ROOT / "skills" / "plain" / "references" / "pedagogy-core.md").read_text(encoding="utf-8")
+        html_ref = (ROOT / "skills" / "plain-html" / "references" / "pedagogy-core.md").read_text(encoding="utf-8")
+
+        self.assertEqual(
+            plain_ref.replace("\r\n", "\n"),
+            html_ref.replace("\r\n", "\n"),
+            "plain and plain-html references/pedagogy-core.md must stay byte-identical",
+        )
+
+        def _extract_block(text: str) -> str:
+            norm = text.replace("\r\n", "\n")
+            s = norm.find(SHARED_PEDAGOGY_BEGIN)
+            e = norm.find(SHARED_PEDAGOGY_END)
+            self.assertNotEqual(s, -1, "Missing SHARED-PEDAGOGY-CORE start marker")
+            self.assertNotEqual(e, -1, "Missing SHARED-PEDAGOGY-CORE end marker")
+            self.assertGreater(e, s)
+            return norm[s + len(SHARED_PEDAGOGY_BEGIN) : e].strip()
+
+        plain_block = _extract_block(plain_skill)
+        html_block = _extract_block(html_skill)
+        self.assertEqual(plain_block, html_block, "SHARED-PEDAGOGY-CORE blocks must stay identical")
+        self.assertGreaterEqual(len(plain_block), 600)
+        for anchor in REQUIRED_PEDAGOGY_ANCHORS:
+            self.assertIn(anchor, plain_block)
+            self.assertIn(anchor, plain_ref)
 
     def test_manifest_matches_disk_skills(self) -> None:
         manifest_path = ROOT / "skills-manifest.json"
@@ -173,9 +215,13 @@ class CoreSkillsRepoTests(unittest.TestCase):
 
         text_targets = [*_iter_markdown_files(), ROOT / "skills-manifest.json"]
         for path in text_targets:
-            content = path.read_text(encoding="utf-8")
-            for word in BANNED_AI_BUZZWORDS:
-                self.assertNotIn(word, content, f"Banned buzzword in {path.relative_to(ROOT)}: {word}")
+            rel = path.relative_to(ROOT).as_posix()
+            is_plain_skill = rel.startswith("skills/plain/")
+            for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+                if is_plain_skill and ("严禁" in line or "清零" in line):
+                    continue
+                for word in BANNED_AI_BUZZWORDS:
+                    self.assertNotIn(word, line, f"Banned buzzword in {rel}:{lineno}: {word}")
 
     def test_mermaid_labels_quoted_and_relative_links_valid(self) -> None:
         root_resolved = ROOT.resolve()

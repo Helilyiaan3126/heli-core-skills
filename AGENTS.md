@@ -6,11 +6,11 @@
 
 ## 一、仓库定位与目录分工
 
-`heli-core-skills` 是「何丽连网络文学城」工作室对外公开且面向内部伙伴的 **6 项通用核心 Agent Skills 分发仓（PUBLIC）**。
+`heli-core-skills` 是「何丽连网络文学城」工作室对外公开且面向内部伙伴的 **9 项通用核心 Agent Skills 分发仓（PUBLIC）**。
 
 | 路径 | 职责说明 |
 | :--- | :--- |
-| `skills/<name>/SKILL.md` | 6 项核心技能规范正文（`plain`、`plain-html`、`audio-html`、`fact-check`、`grill-cut`、`handoff`） |
+| `skills/<name>/SKILL.md` | 9 项核心技能规范正文（`plain`、`plain-html`、`audio-html`、`fact-check`、`grill-cut`、`handoff`、`ui-audit`、`video-creative-direction`、`image-prompt-writing`） |
 | `skills-manifest.json` | 与 `skills/` 目录一一对应的机器可读清单 |
 | `README.md` / `README_EN.md` | 中英文双语使用说明与边界对照（保持链接与数量同步） |
 | `tests/test_skills.py` | 零第三方依赖标准库 `unittest`，校验 frontmatter、清单一致、链接可达、Mermaid 引号与脱敏红线 |

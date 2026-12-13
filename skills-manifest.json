@@ -2,8 +2,8 @@
   "schemaVersion": "1.0.0",
   "studio": "何丽连网络文学城",
   "repository": "https://github.com/Helilyiaan3126/heli-core-skills",
-  "version": "0.2.0",
-  "updatedAt": "2026-12-07",
+  "version": "0.3.0",
+  "updatedAt": "2026-12-13",
   "companionSkillDistribution": {
     "h3": "https://github.com/Helilyiaan3126/aigc-director-studio"
   },
@@ -12,33 +12,30 @@
       "name": "plain",
       "group": "表达与教学交付",
       "path": "skills/plain/SKILL.md",
-      "version": "2.2.0",
-      "summary": "纯文字说人话讲解、工程汇报转译与对外文案去油重写：将巡检报告、工程改动拍板、正式内部汇报与对外 README 写成平实自然段，严禁擅自输出 HTML 或长图。",
+      "version": "3.0.0",
+      "summary": "以原创五条教学论（地图先行与渐进披露、坚持高难度终局、术语控节奏与知识集、英文缩写必译与词根点破、同源建模与凝练收束）为核心的纯文字讲解与长文可读化技能，严禁擅自输出 HTML 或长图。",
       "triggers": [
         "说人话",
         "讲清楚",
         "展开讲",
         "大白话解释",
         "去GPT腔重写",
-        "去油改写",
         "用通俗报告讲给我听",
-        "巡检汇报"
+        "长报告可读化"
       ]
     },
     {
       "name": "plain-html",
       "group": "表达与教学交付",
       "path": "skills/plain-html/SKILL.md",
-      "version": "6.1.0",
-      "summary": "零外部依赖单文件交互 HTML（含纯文本会议纪要、非技术进度展示、小白上手教程、实战手卡与多架构 SVG 专刊）、群发长图 PNG 与实机圈注截图交付。",
+      "version": "7.0.0",
+      "summary": "与 plain 同源的原创五条教学论视觉交互载体技能：先讲透原理，再封装为零外部依赖的单文件离线交互 HTML、纯文本会议纪要网页、群发长图 PNG 或实机圈注指路截图。",
       "triggers": [
         "做成HTML",
         "出HTML会议纪要",
         "整理纯文本会议转写为网页",
         "做长图发群",
         "做离线复习手册网页",
-        "给领导做进度展示网页",
-        "做小白上手教程网页",
         "截图圈出来告诉我怎么点"
       ]
     },
@@ -58,7 +55,7 @@
     },
     {
       "name": "fact-check",
-      "group": "工程协作护栏",
+      "group": "工程与界面护栏",
       "path": "skills/fact-check/SKILL.md",
       "version": "1.0.0",
       "summary": "全量实证查证与真实口径算账：直查一手源码/日志/运行回执、区分已实测与未核实层级、按终端有效产出单位算真账并透明披露适配差异。",
@@ -77,7 +74,7 @@
     },
     {
       "name": "grill-cut",
-      "group": "工程协作护栏",
+      "group": "工程与界面护栏",
       "path": "skills/grill-cut/SKILL.md",
       "version": "1.0.0",
       "summary": "战前极简对齐与反过度工程对抗审查：先自查后再一轮抛关键分歧拍板，或对现有方案按保留、降级、砍掉逐项做减法瘦身。",
@@ -94,7 +91,7 @@
     },
     {
       "name": "handoff",
-      "group": "工程协作护栏",
+      "group": "工程与界面护栏",
       "path": "skills/handoff/SKILL.md",
       "version": "1.0.0",
       "summary": "跨线程无损交接与工作区秩序：冻结现场并输出四件套交接单与冷启动提示词，划分已验证与未验证项，守住源码仓与创作区隔离。",
@@ -107,6 +104,50 @@
         "建项目基线",
         "别污染Git",
         "整理工作区"
+      ]
+    },
+    {
+      "name": "ui-audit",
+      "group": "工程与界面护栏",
+      "path": "skills/ui-audit/SKILL.md",
+      "version": "1.0.0",
+      "summary": "权威双维度前端 UI 审计与审美精修：融合 Vercel Web Interface Guidelines 硬指标体检与 Impeccable 反 AI 味批判、工作台减法与精修流程。",
+      "triggers": [
+        "审一下UI",
+        "查查界面",
+        "做个UI体检",
+        "前端审美审计",
+        "去去AI味",
+        "看看界面哪里别扭",
+        "精修一下UI",
+        "做界面减法"
+      ]
+    },
+    {
+      "name": "video-creative-direction",
+      "group": "视觉与视频创作",
+      "path": "skills/video-creative-direction/SKILL.md",
+      "version": "1.0.0",
+      "summary": "短视频与宣传片创意制作标准：先定内容核心与观看理由，再设计视听结构、验证决定性片段并分开验收创意、工程与发布。",
+      "triggers": [
+        "短视频创意策划",
+        "做条宣传片方案",
+        "对标改版视频",
+        "粗剪返工重构",
+        "设计视听结构"
+      ]
+    },
+    {
+      "name": "image-prompt-writing",
+      "group": "视觉与视频创作",
+      "path": "skills/image-prompt-writing/SKILL.md",
+      "version": "1.0.0",
+      "summary": "角色参考图、场景图与多视角编辑图像提示词写作规范：把角色身份与媒介质感分开写，用摄影空间与光线语言表达画面，与具体生图工具解耦。",
+      "triggers": [
+        "写生图提示词",
+        "写角色参考图提示词",
+        "保脸多视角改图",
+        "写场景光影提示词"
       ]
     }
   ]

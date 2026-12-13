@@ -2,6 +2,19 @@
 
 本文件按时间倒序记录 `heli-core-skills` 的版本演进与洁净室发布记录。
 
+## [0.3.0] - 2026-12-13
+
+### Added
+- 从工作室私有总仓提拔 3 项零本机耦合的通用技能（全仓扩充至 **9 项**）：
+  - **`ui-audit`（v1.0.0）**：融合 Vercel Web Interface Guidelines 硬指标体检与 Impeccable 审美批判/界面减法的前端审计技能，附 [`skills/ui-audit/THIRD_PARTY_NOTICES.md`](./skills/ui-audit/THIRD_PARTY_NOTICES.md) 标明上游开源出处。
+  - **`video-creative-direction`（v1.0.0）**：短视频与宣传片创意制作标准（附 `references/novelty-prompts.md` 与 `references/review-checklist.md`）。
+  - **`image-prompt-writing`（v1.0.0）**：与工具解耦的角色参考图、场景图与多视角光影提示词写作规范。
+- 在 [`tests/test_skills.py`](./tests/test_skills.py) 新增 `plain` 与 `plain-html` 五条教学论共享内核防漂移校验。
+
+### Changed
+- 同步最新多文件版 **`plain`（v3.0.0）** 与 **`plain-html`（v7.0.0）**：恢复 11-25 五条原创教学论内核并拆分按需附页（`references/pedagogy-core.md`、`writing-and-rewriting.md`、`html-engineering.md`、`delivery-modes.md`），两技能逐字节共享教学论核心。
+- 同步更新 [`skills-manifest.json`](./skills-manifest.json)（仓库升至 `0.3.0`）、[`README.md`](./README.md)、[`README_EN.md`](./README_EN.md) 与 [`AGENTS.md`](./AGENTS.md)。
+
 ## [0.2.0] - 2026-12-07
 
 ### Changed
